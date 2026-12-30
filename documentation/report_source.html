@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MCA Mini Project Report — AcademIQ</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 25mm 20mm 25mm 25mm;
+      @bottom-center {
+        content: "Page " counter(page);
+        font-family: "Times New Roman", Times, Georgia, serif;
+        font-size: 10pt;
+        color: #000000;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 12pt;
+      line-height: 1.55;
+      color: #000000;
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+    .page-break { page-break-after: always; }
+    .cover { text-align: center; padding-top: 20mm; }
+    .cover .badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border: 1.5px solid #000000;
+      font-weight: 700;
+      font-size: 11pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .cover h1 { font-size: 20pt; line-height: 1.3; margin: 20px 0 10px 0; }
+    .cover .subtitle { font-size: 13pt; font-weight: 700; margin-bottom: 26px; }
+    .cover-box {
+      margin: 20px auto;
+      width: 90%;
+      border: 1px solid #000000;
+      padding: 16px 22px;
+      text-align: left;
+    }
+    .cover-box p { margin: 5px 0; font-size: 11pt; text-align: left; }
+    .cover-footer { margin-top: 32px; font-size: 11.5pt; }
+    .cover-footer p { text-align: center; }
+    h1.chapter {
+      font-size: 16pt;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 5px;
+      margin: 0 0 14px 0;
+      text-transform: uppercase;
+    }
+    h2 { font-size: 13.5pt; margin: 16px 0 8px 0; }
+    h3 { font-size: 12pt; margin: 12px 0 6px 0; }
+    p { margin: 0 0 10px 0; text-align: justify; }
+    ul, ol { margin: 6px 0 12px 22px; }
+    li { margin-bottom: 6px; text-align: justify; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 16px 0; font-size: 10.5pt; }
+    th, td { border: 1px solid #000000; padding: 6px 9px; text-align: left; }
+    th { background: #e5e7eb; font-weight: 700; }
+    tr:nth-child(even) td { background: #f9fafb; }
+    .formula {
+      background: #f9fafb;
+      border: 1px solid #9ca3af;
+      border-left: 4px solid #000000;
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 10pt;
+      white-space: pre-wrap;
+    }
+    .callout {
+      background: #f9fafb;
+      border: 1px solid #000000;
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 11pt;
+    }
+    .toc-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dotted #666666;
+      padding: 5px 0;
+      font-size: 11.5pt;
+    }
+    code {
+      background: #f3f4f6;
+      padding: 1px 4px;
+      border: 1px solid #d1d5db;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 10pt;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: COVER -->
+  <div class="cover page-break">
+    <div class="badge">MCA Mini Project Report</div>
+    <h1>AcademIQ — Student Study Pattern and Academic Performance Analyzer Using Machine Learning</h1>
+    <p class="subtitle">Full-Stack Educational Analytics, Unsupervised Clustering &amp; Supervised Classification</p>
+    <div class="cover-box">
+      <p><strong>Project Title:</strong> Student Study Pattern and Academic Performance Analyzer Using ML</p>
+      <p><strong>Application Name:</strong> AcademIQ</p>
+      <p><strong>Program:</strong> Master of Computer Applications (MCA)</p>
+      <p><strong>Frontend Stack:</strong> React 18, TypeScript, Vite 6, Tailwind CSS v4, Recharts, Axios</p>
+      <p><strong>Backend Stack:</strong> Python 3.11, FastAPI, Uvicorn, Pydantic v2</p>
+      <p><strong>Machine Learning:</strong> Scikit-learn (K-Means, Random Forest, StandardScaler), Pandas, NumPy, Joblib</p>
+      <p><strong>Dataset:</strong> Synthetic Student Study &amp; Performance Dataset (300 Records, CSV)</p>
+      <p><strong>GitHub Repository:</strong> https://github.com/Mohammedaffan-2004/academiq-ml</p>
+    </div>
+    <div class="cover-footer">
+      <p><strong>Submitted in partial fulfillment of the requirements for the degree of</strong></p>
+      <p><strong>Master of Computer Applications (MCA)</strong></p>
+      <p>Academic Year 2026</p>
+    </div>
+  </div>
+
+  <!-- PAGE 2: CERTIFICATE & DECLARATION -->
+  <div class="page-break">
+    <h1 class="chapter">Bonafide Certificate &amp; Declaration</h1>
+    <h2>Declaration</h2>
+    <p>
+      I hereby declare that the MCA Mini Project entitled <strong>"AcademIQ — Student Study Pattern and
+      Academic Performance Analyzer Using Machine Learning"</strong> has been designed, implemented,
+      tested, and documented as an original academic software engineering project. The default dataset
+      used for demonstration consists of synthetically generated student records clearly labeled as
+      demonstration data, and all Machine Learning evaluation metrics are computed genuinely using
+      Scikit-learn without fabricated outputs.
+    </p>
+    <h2>Certificate</h2>
+    <p>
+      This is to certify that the project report titled <strong>"AcademIQ — Student Study Pattern and
+      Academic Performance Analyzer Using Machine Learning"</strong> is a bonafide record of work
+      carried out and submitted for evaluation in the Master of Computer Applications (MCA) program.
+    </p>
+    <br /><br /><br />
+    <table>
+      <tr><th style="width:50%">Student Signature</th><th style="width:50%">Faculty Guide Signature</th></tr>
+      <tr>
+        <td style="height:65px">Name: ___________________________<br />Roll No: _________________________</td>
+        <td style="height:65px">Name: ___________________________<br />Department of MCA</td>
+      </tr>
+    </table>
+    <h2>Acknowledgement</h2>
+    <p>
+      I express my sincere gratitude to my project guide, faculty members, and peers for their valuable
+      suggestions throughout this project. I also acknowledge the open-source communities behind React,
+      FastAPI, Pandas, and Scikit-learn.
+    </p>
+  </div>
+
+  <!-- PAGE 3: ABSTRACT & TOC -->
+  <div class="page-break">
+    <h1 class="chapter">Abstract &amp; Table of Contents</h1>
+    <h2>Abstract</h2>
+    <p>
+      Academic institutions and students often evaluate performance solely through final examination marks,
+      overlooking the underlying daily habits that shape learning outcomes. <strong>AcademIQ</strong> is a
+      full-stack educational analytics web application built with React, TypeScript, FastAPI, and
+      Scikit-learn to analyze how daily study hours, class attendance, sleep duration, break duration,
+      previous academic scores, and assignment completion relate to academic performance.
+    </p>
+    <p>
+      The system combines <strong>unsupervised K-Means Clustering</strong> (with <code>StandardScaler</code>
+      and Silhouette Score evaluation) to discover natural student study patterns, and a <strong>leakage-free
+      Random Forest Classifier</strong> (with stratified train/test splitting and confusion matrix evaluation)
+      to classify students into <em>High Performance</em>, <em>Average Performance</em>, and <em>Needs
+      Improvement</em> categories. An interactive Individual Student Analyzer provides estimated outcomes
+      alongside rule-grounded study improvement recommendations, while custom CSV upload, validation, and
+      report exports support flexible classroom demonstrations.
+    </p>
+    <h2>Table of Contents</h2>
+    <div class="toc-row"><span>Chapter 1: Introduction &amp; Background</span><span>1.1 – 1.3</span></div>
+    <div class="toc-row"><span>Chapter 2: Problem Statement &amp; Objectives</span><span>2.1 – 2.3</span></div>
+    <div class="toc-row"><span>Chapter 3: Literature Review &amp; Comparative Study</span><span>3.1 – 3.2</span></div>
+    <div class="toc-row"><span>Chapter 4: System Requirements &amp; Technology Stack</span><span>4.1 – 4.3</span></div>
+    <div class="toc-row"><span>Chapter 5: System Architecture &amp; Directory Design</span><span>5.1 – 5.2</span></div>
+    <div class="toc-row"><span>Chapter 6: Dataset Design, Validation &amp; Preprocessing</span><span>6.1 – 6.3</span></div>
+    <div class="toc-row"><span>Chapter 7: Exploratory Study Pattern Analysis</span><span>7.1 – 7.2</span></div>
+    <div class="toc-row"><span>Chapter 8: Machine Learning — K-Means Study Clustering</span><span>8.1 – 8.3</span></div>
+    <div class="toc-row"><span>Chapter 9: Machine Learning — Random Forest Classification</span><span>9.1 – 9.3</span></div>
+    <div class="toc-row"><span>Chapter 10: Individual Student Analyzer &amp; Recommendations</span><span>10.1 – 10.2</span></div>
+    <div class="toc-row"><span>Chapter 11: REST API Specification</span><span>11.1 – 11.2</span></div>
+    <div class="toc-row"><span>Chapter 12: Frontend User Interface &amp; Modules</span><span>12.1 – 12.2</span></div>
+    <div class="toc-row"><span>Chapter 13: Software Testing &amp; Quality Assurance</span><span>13.1 – 13.2</span></div>
+    <div class="toc-row"><span>Chapter 14: Cloud Deployment Architecture</span><span>14.1 – 14.2</span></div>
+    <div class="toc-row"><span>Chapter 15: Conclusion, Limitations &amp; Future Scope</span><span>15.1 – 15.4</span></div>
+  </div>
+
+  <!-- PAGE 4: CHAPTER 1 -->
+  <div class="page-break">
+    <h1 class="chapter">Chapter 1: Introduction &amp; Background</h1>
+    <h2>1.1 Overview of Educational Data Mining</h2>
+    <p>
+      Educational Data Mining (EDM) and Learning Analytics apply statistical methods and machine learning
+      algorithms to educational records in order to understand learner behavior and support timely academic
+      mentoring. Rather than reacting only after semester examinations conclude, educators can examine
+      behavioral indicators such as attendance consistency, daily study duration, assignment completion,
+      and rest habits.
+    </p>
+    <h2>1.2 Motivation</h2>
+    <p>
+      During an MCA curriculum, students juggle coding labs, theoretical subjects, project deadlines, and
+      internships. Many students struggle not from a lack of capability, but from irregular study routines,
+      chronic sleep deprivation, or low assignment completion. A visual, interactive analytics dashboard
+      allows students and faculty mentors to inspect these relationships clearly and test "what-if" habit
+      adjustments.
+    </p>
+    <h2>1.3 Introduction to AcademIQ</h2>
+    <p>
+      <strong>AcademIQ</strong> was engineered by transforming an existing modular sports analytics
+      architecture into a dedicated academic analytics platform while retaining production-grade engineering
+      practices: typed REST APIs, automated schema validation, standardized ML pipelines, Joblib model
+      serialization, automated unit/integration tests, and cloud deployment readiness.
+    </p>
+  </div>
+
+  <!-- PAGE 5: CHAPTER 2 -->
+  <div class="page-break">
+    <h1 class="chapter">Chapter 2: Problem Statement &amp; Objectives</h1>
+    <h2>2.1 Problem Statement</h2>
+    <p>
+      Conventional academic tracking tools store raw marks in static spreadsheets and lack three essential
+      capabilities:
+    </p>
+    <ul>
+      <li><strong>No Pattern Discovery:</strong> Spreadsheets cannot automatically group students with similar study habits into interpretable behavioral clusters.</li>
+      <li><strong>No Early Estimation:</strong> Without a supervised classification model trained on behavioral habits (excluding final exam scores to avoid data leakage), mentors cannot estimate which students may need early academic support.</li>
+      <li><strong>Poor Data Hygiene Handling:</strong> Uploading real-world CSV files often fails silently when columns are misspelled, cells are missing, or duplicate rows exist.</li>
+    </ul>
+    <h2>2.2 Project Objectives</h2>
+    <ol>
+      <li>Design an interactive Academic Overview dashboard summarizing key student metrics and score distributions.</li>
+      <li>Implement a robust CSV validation, cleaning, median-imputation, and template download workflow.</li>
+      <li>Analyze statistical associations between study habits and academic scores while explicitly avoiding false causation claims.</li>
+      <li>Implement <strong>K-Means Clustering</strong> with <code>StandardScaler</code> and Silhouette evaluation to identify study patterns.</li>
+      <li>Implement a <strong>Random Forest Classifier</strong> with stratified train/test splitting and zero target leakage.</li>
+      <li>Build an Individual Student Analyzer that outputs estimated performance categories and grounded improvement advice.</li>
+    </ol>
+    <h2>2.3 Project Scope</h2>
+    <p>
+      AcademIQ is designed as a self-contained, database-free analytical application using CSV datasets and
+      Joblib serialized models, making it lightweight, reproducible, and easy to demonstrate during an
+      external MCA viva.
+    </p>
+  </div>
+
+  <!-- PAGE 6: CHAPTER 3 -->
+  <div class="page-break">
+    <h1 class="chapter">Chapter 3: Literature Review &amp; Comparative Study</h1>
+    <h2>3.1 Existing Approaches in Student Analytics</h2>
+    <p>
+      Traditional Learning Management Systems (LMS) display attendance percentages and gradebooks in isolated
+      tables. Basic college CRUD projects typically store student records in SQL databases without performing
+      statistical normalization, clustering, or leakage-free model evaluation.
+    </p>
+    <h2>3.2 Comparative Analysis</h2>
+    <table>
+      <tr>
+        <th>Feature</th>
+        <th>Traditional Gradebook</th>
+        <th>Basic Student CRUD App</th>
+        <th>AcademIQ (Proposed)</th>
+      </tr>
+      <tr>
+        <td>Data Validation</td>
+        <td>Manual spreadsheet checks</td>
+        <td>Basic form validation</td>
+        <td>Automated CSV schema, missing-cell &amp; duplicate detection</td>
+      </tr>
+      <tr>
+        <td>Study Pattern Discovery</td>
+        <td>None</td>
+        <td>None</td>
+        <td>K-Means Clustering + StandardScaler + Silhouette Score</td>
+      </tr>
+      <tr>
+        <td>Performance Classification</td>
+        <td>Post-exam grading only</td>
+        <td>Hardcoded if/else rules</td>
+        <td>Random Forest Classifier (Accuracy, Precision, Recall, F1, CM)</td>
+      </tr>
+      <tr>
+        <td>Leakage Prevention</td>
+        <td>Not applicable</td>
+        <td>Often overlooked</td>
+        <td>Target score strictly excluded from input features</td>
+      </tr>
+      <tr>
+        <td>Actionable Guidance</td>
+        <td>None</td>
+        <td>Static text</td>
+        <td>Input-driven factors &amp; practical study recommendations</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- PAGE 7: CHAPTER 4 -->
+  <div class="page-break">
+    <h1 class="chapter">Chapter 4: System Requirements &amp; Technology Stack</h1>
+    <h2>4.1 Functional Requirements</h2>
+    <ul>
+      <li>Display real-time KPIs computed from the active student dataset.</li>
+      <li>Allow users to download a sample CSV template, validate custom CSVs, preview rows, and activate uploaded datasets.</li>
+      <li>Compute Pearson correlations and bucketed averages across study hours, attendance, and sleep duration.</li>
+      <li>Train and retrain K-Means and Random Forest models interactively with configurable hyperparameters.</li>
+      <li>Predict individual student performance categories and export CSV reports.</li>
+    </ul>
+    <h2>4.2 Non-Functional Requirements</h2>
+    <ul>
+      <li><strong>Modularity:</strong> Clean separation between React presentation components and FastAPI ML services.</li>
+      <li><strong>Reproducibility:</strong> Fixed random seeds (<code>random_state=42</code>) for dataset generation, splitting, and training.</li>
+      <li><strong>Responsiveness:</strong> Mobile and desktop compatible layout with explicit loading, error, and empty states.</li>
+    </ul>
+    <h2>4.3 Technology Stack</h2>
+    <table>
+      <tr><th>Layer</th><th>Technologies Used</th></tr>
+      <tr><td>Frontend UI</td><td>React 18, TypeScript 5.6, Vite 6, Tailwind CSS v4, Recharts, Axios, Lucide React</td></tr>
+      <tr><td>Backend API</td><td>Python 3.11, FastAPI, Uvicorn, Pydantic v2, python-multipart</td></tr>
+      <tr><td>Data &amp; ML</td><td>Pandas, NumPy, Scikit-learn (KMeans, RandomForestClassifier, StandardScaler), Joblib</td></tr>
+      <tr><td>Storage</td><td>CSV Datasets + Joblib Binary Model Artifacts</td></tr>
+      <tr><td>Automated Testing</td><td>Pytest + HTTPX (Backend), Vitest + React Testing Library (Frontend)</td></tr>
+    </table>
+  </div>
+
+  <!-- PAGE 8: CHAPTER 5 -->
+  <div class="page-break">
+    <h1 class="chapter">Chapter 5: System Architecture &amp; Directory Design</h1>
+    <h2>5.1 Three-Tier Decoupled Architecture</h2>
+    <p>
+      AcademIQ separates concerns across three distinct layers:
+    </p>
+    <ol>
+      <li><strong>Presentation Layer (React SPA):</strong> Manages routing across 8 analytical views, renders interactive SVG charts via Recharts, and communicates with the backend over JSON/REST via Axios.</li>
+      <li><strong>API &amp; Validation Layer (FastAPI):</strong> Validates incoming JSON payloads and multipart CSV uploads using Pydantic v2 schemas and returns structured responses or HTTP 4xx errors.</li>
+      <li><strong>Analytics &amp; ML Layer (Scikit-learn + Pandas):</strong> Performs median imputation, Z-score standardization, K-Means clustering, Random Forest classification, and Joblib persistence.</li>
+    </ol>
+    <h2>5.2 Project Folder Structure</h2>
+    <div class="formula">
+academiq-ml/
+├── backend/
+│   ├── app/
+│   │   ├── api/routes.py                  # 16 REST API endpoints
+│   │   ├── core/config.py                 # Paths, feature lists &amp; CORS
+│   │   ├── ml/clustering.py               # K-Means + StandardScaler + Elbow
+│   │   ├── ml/classification.py           # Leakage-free Random Forest
+│   │   ├── preprocessing/dataset_generator.py
+│   │   ├── preprocessing/validator.py     # CSV validation &amp; median cleaning
+│   │   ├── schemas/models.py              # Pydantic request/response models
+│   │   ├── services/data_store.py         # Active DataFrame &amp; ML manager
+│   │   └── main.py                        # FastAPI entry point
+│   ├── models/                            # Saved .joblib ML bundles
+│   └── tests/test_api.py                  # Pytest suite
+├── dataset/student_study_data.csv         # 300 synthetic student records
+├── frontend/src/                          # React pages, components &amp; Vitest
+├── render.yaml &amp; frontend/vercel.json     # Deployment configurations
+└── README.md
+    </div>
+  </div>
+
+  <!-- PAGE 9: CHAPTER 6 -->
+  <div class="page-break">
+    <h1 class="chapter">Chapter 6: Dataset Design, Validation &amp; Preprocessing</h1>
+    <h2>6.1 Synthetic Demonstration Dataset</h2>
+    <p>
+      The default dataset (<code>dataset/student_study_data.csv</code>) contains <strong>300 synthetic
+      student records</strong> generated deterministically (<code>seed=42</code>) across three natural study
+      engagement profiles so that both clustering and classification models learn realistic relationships.
+    </p>
+    <div class="callout">
+      <strong>Ethical Transparency Note:</strong> All default records are clearly labeled in the UI and API
+      as <em>synthetic demonstration data</em> and do not represent real university student records.
+    </div>
+    <h2>6.2 Dataset Schema</h2>
+    <table>
+      <tr><th>Column Name</th><th>Type</th><th>Valid Range / Description</th></tr>
+      <tr><td><code>student_id</code></td><td>String</td><td>Unique identifier (e.g., STU-0001)</td></tr>
+      <tr><td><code>study_hours</code></td><td>Float</td><td>Daily study duration in hours (0–16)</td></tr>
+      <tr><td><code>attendance_percentage</code></td><td>Float</td><td>Class attendance percentage (0–100)</td></tr>
+      <tr><td><code>sleep_hours</code></td><td>Float</td><td>Average nightly sleep duration (0–14)</td></tr>
+      <tr><td><code>break_hours</code></td><td>Float</td><td>Daily break duration in hours (0–8)</td></tr>
+      <tr><td><code>previous_score</code></td><td>Float</td><td>Prior semester score percentage (0–100)</td></tr>
+      <tr><td><code>assignment_completion</code></td><td>Float</td><td>Percentage of assignments completed (0–100)</td></tr>
+      <tr><td><code>academic_score</code></td><td>Float</td><td>Target academic score percentage (0–100)</td></tr>
+    </table>
+    <h2>6.3 Cleaning &amp; Validation Pipeline</h2>
+    <p>
+      Uploaded CSV files pass through <code>validate_student_csv()</code>, which normalizes column aliases,
+      detects missing required columns, counts missing cells and duplicate rows, and generates a 10-row
+      preview. During activation, <code>clean_student_dataframe()</code> removes duplicate rows, imputes
+      missing numeric cells using column medians, clips values to domain bounds, and derives
+      <code>performance_category</code>.
+    </p>
+  </div>
+
+  <!-- PAGE 10: CHAPTER 7 -->
+  <div class="page-break">
+    <h1 class="chapter">Chapter 7: Exploratory Study Pattern Analysis</h1>
+    <h2>7.1 Relationship Analysis</h2>
+    <p>
+      The Study Pattern Analysis module evaluates how each behavioral factor relates to
+      <code>academic_score</code> using <strong>Pearson correlation coefficient (r)</strong>:
+    </p>
+    <div class="formula">r = Σ((x_i - x̄)(y_i - ȳ)) / sqrt( Σ(x_i - x̄)^2 * Σ(y_i - ȳ)^2 )</div>
+    <p>
+      In addition to correlation coefficients, the backend groups students into interpretable behavioral
+      buckets to compute mean academic scores across:
+    </p>
+    <ul>
+      <li><strong>Daily Study Hours:</strong> &lt;2 hrs, 2–4 hrs, 4–6 hrs, 6+ hrs</li>
+      <li><strong>Attendance Percentage:</strong> &lt;60%, 60–74%, 75–84%, 85%+</li>
+      <li><strong>Sleep Duration:</strong> &lt;6 hrs, 6–7 hrs, 7–8.5 hrs, 8.5+ hrs</li>
+    </ul>
+    <h2>7.2 Correlation vs. Causation</h2>
+    <div class="callout">
+      <strong>Scientific Rigor:</strong> Both the backend API and the frontend UI explicitly display the
+      notice: <em>"Statistical correlations indicate association within this dataset and do not prove
+      causation."</em>
+    </div>
+  </div>
+
+  <!-- PAGE 11: CHAPTER 8 -->
+  <div class="page-break">
+    <h1 class="chapter">Chapter 8: Machine Learning — K-Means Study Clustering</h1>
+    <h2>8.1 Feature Scaling &amp; Algorithm</h2>
+    <p>
+      K-Means relies on Euclidean distance, which would be distorted if unscaled features like
+      <code>attendance_percentage</code> (0–100) were combined directly with <code>study_hours</code> (0–9).
+      Therefore, all selected clustering features are standardized via <code>StandardScaler</code>:
+    </p>
+    <div class="formula">z = (x - μ) / σ</div>
+    <p>
+      Default clustering features: <code>study_hours</code>, <code>attendance_percentage</code>,
+      <code>sleep_hours</code>, <code>break_hours</code>, and <code>assignment_completion</code>.
+    </p>
+    <h2>8.2 Centroid-Based Interpretability &amp; Evaluation</h2>
+    <p>
+      Rather than assigning arbitrary cluster names, <code>_label_study_clusters()</code> computes an
+      engagement index from each cluster centroid's mean study hours, attendance, and assignment
+      completion to assign meaningful labels:
+    </p>
+    <ul>
+      <li><strong>Consistent Study Pattern:</strong> Highest daily study hours, attendance, and assignment completion.</li>
+      <li><strong>Moderate Study Pattern:</strong> Balanced intermediate routine.</li>
+      <li><strong>Irregular Study Pattern:</strong> Lower study hours and attendance with higher missed assignments.</li>
+    </ul>
+    <p>
+      Cluster quality is evaluated across <code>k = 2..6</code> using <strong>Inertia (WCSS)</strong> and the
+      <strong>Silhouette Score</strong> (<code>[-1, +1]</code>), and persisted to
+      <code>backend/models/study_pattern_kmeans.joblib</code>.
+    </p>
+  </div>
+
+  <!-- PAGE 12: CHAPTER 9 -->
+  <div class="page-break">
+    <h1 class="chapter">Chapter 9: Machine Learning — Random Forest Classification</h1>
+    <h2>9.1 Target Variable &amp; Data Leakage Prevention</h2>
+    <p>
+      The target variable <code>performance_category</code> is derived from <code>academic_score</code>:
+    </p>
+    <table>
+      <tr><th>Category</th><th>Academic Score Criterion</th></tr>
+      <tr><td>High Performance</td><td><code>academic_score &gt;= 75.0</code></td></tr>
+      <tr><td>Average Performance</td><td><code>50.0 &lt;= academic_score &lt; 75.0</code></td></tr>
+      <tr><td>Needs Improvement</td><td><code>academic_score &lt; 50.0</code></td></tr>
+    </table>
+    <div class="callout">
+      <strong>Leakage-Free Design:</strong> <code>academic_score</code> is strictly excluded from
+      <code>FEATURE_COLUMNS</code>. The Random Forest classifier is trained exclusively on the 6 behavioral
+      and prior-performance inputs: <code>study_hours</code>, <code>attendance_percentage</code>,
+      <code>sleep_hours</code>, <code>break_hours</code>, <code>previous_score</code>, and
+      <code>assignment_completion</code>.
+    </div>
+    <h2>9.2 Training &amp; Evaluation Metrics</h2>
+    <p>
+      The dataset is partitioned using stratified <code>train_test_split(test_size=0.2, random_state=42)</code>.
+      The <code>RandomForestClassifier</code> (default 100 trees, <code>class_weight="balanced"</code>) is
+      evaluated on the held-out test set using Accuracy, weighted Precision, weighted Recall, weighted
+      F1-Score, Confusion Matrix, and Feature Importances.
+    </p>
+  </div>
+
+  <!-- PAGE 13: CHAPTER 10 -->
+  <div class="page-break">
+    <h1 class="chapter">Chapter 10: Individual Student Analyzer &amp; Recommendations</h1>
+    <h2>10.1 Combined Inference Pipeline</h2>
+    <p>
+      When a user submits a student's habit profile through the <strong>Student Analyzer</strong> form, the
+      backend executes two serialized ML models simultaneously:
+    </p>
+    <ol>
+      <li><strong>Random Forest Classifier:</strong> Predicts the estimated performance category and class probabilities (%).</li>
+      <li><strong>K-Means Pipeline:</strong> Scales the input vector using the saved <code>StandardScaler</code> and assigns the nearest study pattern cluster.</li>
+    </ol>
+    <h2>10.2 Rule-Grounded Factors &amp; Advice</h2>
+    <p>
+      Recommendations are generated deterministically from the student's actual numeric inputs (for example,
+      flagging attendance below 75%, study hours below 3.0 hrs/day, sleep outside 6–9 hours, or break
+      duration above 2.5 hours). Every prediction displays an explicit disclaimer noting that outputs are
+      statistical estimates, not guaranteed academic outcomes.
+    </p>
+  </div>
+
+  <!-- PAGE 14: CHAPTER 11 -->
+  <div class="page-break">
+    <h1 class="chapter">Chapter 11: REST API Specification</h1>
+    <h2>11.1 Complete Endpoint Reference</h2>
+    <table>
+      <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+      <tr><td>GET</td><td><code>/api/health</code></td><td>API health status, dataset name, synthetic flag, record count</td></tr>
+      <tr><td>GET</td><td><code>/api/dataset/info</code></td><td>Active dataset metadata and first 15 preview rows</td></tr>
+      <tr><td>GET</td><td><code>/api/dataset/template.csv</code></td><td>Downloadable 25-row sample CSV template</td></tr>
+      <tr><td>POST</td><td><code>/api/dataset/validate</code></td><td>Validate uploaded CSV without replacing active dataset</td></tr>
+      <tr><td>POST</td><td><code>/api/dataset/upload</code></td><td>Clean, activate CSV dataset, and retrain ML models</td></tr>
+      <tr><td>POST</td><td><code>/api/dataset/reset</code></td><td>Restore default synthetic 300-student dataset</td></tr>
+      <tr><td>GET</td><td><code>/api/dashboard/summary</code></td><td>KPIs, category breakdown, score histogram, insights</td></tr>
+      <tr><td>GET</td><td><code>/api/analysis/patterns</code></td><td>Correlations, bucketed averages, and scatter sample</td></tr>
+      <tr><td>POST / GET</td><td><code>/api/ml/clustering/*</code></td><td>Train K-Means and fetch Silhouette/Elbow/cluster results</td></tr>
+      <tr><td>POST / GET</td><td><code>/api/ml/classification/*</code></td><td>Train Random Forest and fetch metrics/confusion matrix</td></tr>
+      <tr><td>POST</td><td><code>/api/predict/student</code></td><td>Predict category, pattern, factors, and recommendations</td></tr>
+      <tr><td>GET</td><td><code>/api/insights</code></td><td>Dataset-wide observations and study recommendations</td></tr>
+      <tr><td>GET</td><td><code>/api/reports/*.csv</code></td><td>Download student analysis, cluster, and ML evaluation CSVs</td></tr>
+    </table>
+  </div>
+
+  <!-- PAGE 15: CHAPTER 12 -->
+  <div class="page-break">
+    <h1 class="chapter">Chapter 12: Frontend User Interface &amp; Modules</h1>
+    <h2>12.1 Navigation &amp; Layout Architecture</h2>
+    <p>
+      The React frontend uses a responsive collapsible sidebar (<code>Sidebar.tsx</code>) paired with a
+      dark-themed analytical workspace (<code>App.tsx</code>) and reusable UI primitives
+      (<code>KpiCard.tsx</code>, <code>LoadingState</code>, <code>ErrorState</code>, <code>EmptyState</code>).
+    </p>
+    <h2>12.2 Summary of Frontend Pages</h2>
+    <table>
+      <tr><th>Page Component</th><th>Primary Purpose</th></tr>
+      <tr><td><code>DashboardPage.tsx</code></td><td>KPI cards, performance bar chart, K-Means donut, score histogram, insights</td></tr>
+      <tr><td><code>DatasetPage.tsx</code></td><td>Template download, CSV validation report, preview table, dataset upload/reset</td></tr>
+      <tr><td><code>PatternsPage.tsx</code></td><td>Correlation bars, study-hours scatter, bucketed average score charts</td></tr>
+      <tr><td><code>ClusteringPage.tsx</code></td><td>Cluster count slider (k=2..6), feature toggles, Elbow curve, scatter plot</td></tr>
+      <tr><td><code>ClassificationPage.tsx</code></td><td>Train/test split &amp; tree controls, Accuracy/F1 cards, Confusion Matrix</td></tr>
+      <tr><td><code>StudentPredictorPage.tsx</code></td><td>6-input student profile form, probability breakdown, tailored suggestions</td></tr>
+      <tr><td><code>InsightsPage.tsx</code></td><td>Evidence-backed study habit recommendations and statistical notes</td></tr>
+      <tr><td><code>ReportsPage.tsx</code></td><td>One-click CSV report downloads for academic submission</td></tr>
+    </table>
+  </div>
+
+  <!-- PAGE 16: CHAPTER 13 -->
+  <div class="page-break">
+    <h1 class="chapter">Chapter 13: Software Testing &amp; Quality Assurance</h1>
+    <h2>13.1 Automated Test Execution Summary</h2>
+    <p>
+      Both backend and frontend layers were verified using automated test suites and production build checks:
+    </p>
+    <table>
+      <tr><th>Test Suite</th><th>Tool</th><th>Scope</th><th>Result</th></tr>
+      <tr><td>Backend API &amp; ML</td><td>Pytest + TestClient</td><td>Health, dashboard, CSV validation, K-Means, RF, prediction, CSV export</td><td><strong>4 / 4 Passed</strong></td></tr>
+      <tr><td>Frontend UI &amp; Flows</td><td>Vitest + React Testing Library</td><td>Dashboard KPI rendering, Student Analyzer navigation &amp; prediction</td><td><strong>2 / 2 Passed</strong></td></tr>
+      <tr><td>TypeScript &amp; Bundle</td><td><code>tsc -b &amp;&amp; vite build</code></td><td>Strict TypeScript type-checking and Vite production bundle</td><td><strong>Passed</strong></td></tr>
+    </table>
+    <h2>13.2 Issues Caught &amp; Fixed During Verification</h2>
+    <ul>
+      <li><strong>Pytest Model Path Isolation:</strong> Updated <code>StudyDataStore</code> to pass <code>save_path</code> explicitly so pytest <code>tmp_path</code> monkeypatching never pollutes production Joblib files.</li>
+      <li><strong>HTML5 Step Validation Bug:</strong> Vitest caught that <code>sleep_hours = 7.2</code> conflicted with <code>step="0.5"</code> on the numeric input, blocking form submission. Updated all predictor inputs to <code>step="0.1"</code>.</li>
+    </ul>
+  </div>
+
+  <!-- PAGE 17: CHAPTER 14 -->
+  <div class="page-break">
+    <h1 class="chapter">Chapter 14: Cloud Deployment Architecture</h1>
+    <h2>14.1 Separation of Frontend and Python Backend Hosting</h2>
+    <p>
+      Vercel hosts static frontend assets (React + Vite) cleanly, whereas the Python FastAPI + Scikit-learn
+      backend requires a Python ASGI runtime. Therefore, AcademIQ uses a split free-tier deployment:
+    </p>
+    <table>
+      <tr><th>Tier</th><th>Platform</th><th>Configuration</th></tr>
+      <tr><td>Source Control</td><td>GitHub</td><td>Public repository: <code>https://github.com/Mohammedaffan-2004/academiq-ml</code></td></tr>
+      <tr><td>Backend API</td><td>Render (Free Web Service)</td><td>Blueprint <code>render.yaml</code>, Python 3.11.9, <code>uvicorn app.main:app --host 0.0.0.0 --port $PORT</code></td></tr>
+      <tr><td>Frontend SPA</td><td>Vercel (Free Hobby)</td><td>Root Directory: <code>frontend</code>, <code>vercel.json</code> rewrites, <code>VITE_API_URL</code> pointing to Render <code>/api</code></td></tr>
+    </table>
+    <h2>14.2 Environment Variables &amp; CORS</h2>
+    <p>
+      The backend reads <code>ALLOWED_ORIGINS</code> from the environment (defaulting to <code>*</code> in
+      <code>render.yaml</code> with <code>allow_credentials=False</code> for wildcard compatibility), and the
+      frontend reads <code>VITE_API_URL</code> at build time via Vite's <code>import.meta.env</code>.
+    </p>
+  </div>
+
+  <!-- PAGE 18: CHAPTER 15 (CONCLUSION) -->
+  <div class="page-break">
+    <h1 class="chapter">Chapter 15: Conclusion, Limitations &amp; Viva Summary</h1>
+    <h2>15.1 Conclusion</h2>
+    <p>
+      <strong>AcademIQ</strong> delivers a complete, practical MCA mini project that bridges full-stack
+      software engineering with interpretable machine learning. By combining unsupervised K-Means study
+      pattern discovery with leakage-free Random Forest classification and transparent statistical
+      disclaimers, the platform provides an intuitive, viva-ready demonstration of educational analytics.
+    </p>
+    <h2>15.2 Limitations</h2>
+    <ul>
+      <li>The bundled dataset consists of 300 synthetic demonstration records rather than real university records.</li>
+      <li>Predictions represent statistical estimates based on historical patterns and cannot guarantee future exam results.</li>
+      <li>In-memory DataFrame storage resets uploaded datasets if the cloud container restarts.</li>
+    </ul>
+    <h2>15.3 Future Enhancements</h2>
+    <ul>
+      <li>Connect anonymized institutional LMS attendance and assignment logs.</li>
+      <li>Add semester-by-semester longitudinal progress tracking and PDF report generation directly from the UI.</li>
+    </ul>
+    <h2>15.4 Viva-Voce Quick Reference</h2>
+    <ul>
+      <li><strong>Why StandardScaler before K-Means?</strong> To equalize feature scales so attendance (0–100) does not dominate study hours (0–9).</li>
+      <li><strong>How did you prevent data leakage?</strong> By removing <code>academic_score</code> from Random Forest input features.</li>
+      <li><strong>Why both K-Means and Random Forest?</strong> K-Means discovers unlabeled study habit groups; Random Forest predicts performance categories from labeled data.</li>
+    </ul>
+  </div>
+
+  <!-- PAGE 19: APPENDIX A - LOCAL SETUP & REFERENCES -->
+  <div>
+    <h1 class="chapter">Appendix A: Local Setup Commands &amp; References</h1>
+    <h2>A.1 Running Locally</h2>
+    <div class="formula">
+# 1. Start Backend (FastAPI)
+cd backend
+pip install -r requirements.txt
+python -m uvicorn app.main:app --reload --port 8000
+
+# 2. Start Frontend (React + Vite)
+cd frontend
+npm install
+npm run dev
+
+# 3. Run Automated Tests
+cd backend && pytest -v
+cd frontend && npm test && npm run build
+    </div>
+    <h2>A.2 References</h2>
+    <ol>
+      <li>Scikit-learn: Machine Learning in Python — <em>https://scikit-learn.org/</em></li>
+      <li>FastAPI Modern Python Web Framework — <em>https://fastapi.tiangolo.com/</em></li>
+      <li>Pandas Data Analysis Library — <em>https://pandas.pydata.org/</em></li>
+      <li>React &amp; Vite Documentation — <em>https://react.dev/</em>, <em>https://vite.dev/</em></li>
+      <li>Recharts Composable Charting Library — <em>https://recharts.org/</em></li>
+    </ol>
+  </div>
+
+</body>
+</html>

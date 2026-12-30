@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+backend/.venv/
+backend/models/*.joblib
+backend/uploads/*.csv
+backend/*.db
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Raw large archives (keep compressed dataset in git)
+dataset/fake_job_postings.csv
+dataset/fake_job_postings.csv.gz
+dataset/raw/ipl_csv2/
+dataset/raw/*.zip
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
