@@ -143,7 +143,28 @@ export interface ModelEvaluationItem {
   f1_score: number
   roc_auc: number
   confusion_matrix: number[][]
+  roc_curve?: { fpr: number; tpr: number }[]
   is_best: boolean
+}
+
+export interface BatchScanItem {
+  row_index: number
+  title: string
+  company_name: string
+  prediction: 'Likely Genuine' | 'Potentially Suspicious' | 'High Risk'
+  fraud_probability: number
+  risk_score: number
+  risk_category: 'Low Risk' | 'Moderate Risk' | 'High Risk'
+}
+
+export interface BatchScanResponse {
+  filename: string
+  total_rows: number
+  likely_genuine_count: number
+  suspicious_count: number
+  high_risk_count: number
+  model_used: string
+  results: BatchScanItem[]
 }
 
 export interface MultiModelEvaluationResponse {

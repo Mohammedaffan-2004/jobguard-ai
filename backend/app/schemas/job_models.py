@@ -156,7 +156,28 @@ class ModelEvaluationItem(BaseModel):
     f1_score: float
     roc_auc: float
     confusion_matrix: List[List[int]]
+    roc_curve: List[Dict[str, float]] = Field(default_factory=list)
     is_best: bool
+
+
+class BatchScanItem(BaseModel):
+    row_index: int
+    title: str
+    company_name: str
+    prediction: Literal["Likely Genuine", "Potentially Suspicious", "High Risk"]
+    fraud_probability: float
+    risk_score: int
+    risk_category: Literal["Low Risk", "Moderate Risk", "High Risk"]
+
+
+class BatchScanResponse(BaseModel):
+    filename: str
+    total_rows: int
+    likely_genuine_count: int
+    suspicious_count: int
+    high_risk_count: int
+    model_used: str
+    results: List[BatchScanItem]
 
 
 class MultiModelEvaluationResponse(BaseModel):

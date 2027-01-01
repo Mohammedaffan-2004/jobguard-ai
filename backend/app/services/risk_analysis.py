@@ -27,6 +27,10 @@ _PERSONAL_CONTACT_RE = re.compile(
     r"\b([a-z0-9._%+-]+@(gmail|yahoo|hotmail|outlook|protonmail)\.com|whatsapp\s*[:\-]?\s*\+?\d|telegram\s*[:\-]?\s*@?\w+)\b",
     re.IGNORECASE,
 )
+_SHORT_URL_RE = re.compile(
+    r"\b(bit\.ly|tinyurl\.com|goo\.gl|t\.co|rb\.gy|wa\.me|t\.me)/\S+",
+    re.IGNORECASE,
+)
 
 
 def analyze_rule_based_risk(
@@ -80,7 +84,8 @@ def analyze_rule_based_risk(
         )
         recommendations.append("Do not share bank account, national ID, or OTP details prior to verified onboarding.")
 
-    if _UNREALISTIC_SALARY_RE.search(combined):
+    unrealistic_pay = bool(_UNREALISTIC_SALARY_RE.search(combined))
+    if unrealistic_pay:
         score += 20
         indicators.append(
             RiskIndicator(
@@ -90,6 +95,18 @@ def analyze_rule_based_risk(
                 explanation="Claims unusually high daily/weekly earnings with minimal effort or experience.",
             )
         )
+
+    if _SHORT_URL_RE.search(combined):
+        score += 15
+        indicators.append(
+            RiskIndicator(
+                code="SUSPICIOUS_LINK",
+                title="Shortened or Off-Platform Application Link",
+                severity="medium",
+                explanation="Uses URL shorteners or direct chat links (bit.ly, wa.me, t.me) that obscure the real destination.",
+            )
+        )
+        recommendations.append("Avoid clicking shortened links; navigate directly to the company's official careers page.")
 
     if _PERSONAL_CONTACT_RE.search(combined):
         score += 15
@@ -136,10 +153,10 @@ def analyze_rule_based_risk(
     if req.has_questions:
         positives.append("Includes structured screening questions for applicants.")
 
-    if req.has_salary_info or req.salary_range.strip():
+    if (req.has_salary_info or req.salary_range.strip()) and not unrealistic_pay:
         positives.append("Salary range is explicitly disclosed.")
 
-    if len(req.requirements.strip()) >= 40:
+    if len(req.requirements.strip()) >= 40 and score < 55:
         positives.append("Clear role qualifications and requirements are listed.")
 
     if len(req.description.strip()) < 100:

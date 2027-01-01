@@ -85,10 +85,10 @@ describe('JobGuard AI Frontend', () => {
     })
 
     render(<App />)
-    await waitFor(() => expect(screen.getByText('Fraud Intelligence Overview')).toBeInTheDocument())
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Fraud Intelligence Overview' })).toBeInTheDocument())
 
     await user.click(screen.getByRole('button', { name: /Job Scanner/i }))
-    await waitFor(() => expect(screen.getByText('AI Job Scanner')).toBeInTheDocument())
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'AI Job Scanner' })).toBeInTheDocument())
 
     await user.click(screen.getByRole('button', { name: /Load Sample Suspicious Job/i }))
     await user.click(screen.getByRole('button', { name: /Analyze Job Posting/i }))

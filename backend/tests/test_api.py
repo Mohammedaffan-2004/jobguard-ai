@@ -90,6 +90,20 @@ def test_ml_models_comparison(client: TestClient):
         "Linear SVM",
     }.issubset(names)
     assert any(m["is_best"] for m in data["models"])
+    assert all(len(m["roc_curve"]) >= 2 for m in data["models"])
+
+    # Batch CSV scanning test
+    csv_bytes = (
+        b"title,company_name,description\n"
+        b"Backend Engineer,CloudScale,Design scalable Python REST APIs and write unit tests.\n"
+        b"Urgent Data Entry,,Pay registration fee via wire transfer and email hr@gmail.com now!\n"
+    )
+    batch_res = client.post(
+        "/api/scan/batch",
+        files={"file": ("jobs.csv", csv_bytes, "text/csv")},
+    )
+    assert batch_res.status_code == 200
+    assert batch_res.json()["total_rows"] == 2
 
 
 def test_csv_validation_invalid_file(client: TestClient):

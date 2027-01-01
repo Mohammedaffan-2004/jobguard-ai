@@ -22,6 +22,8 @@ from app.ml.job_classification import (
 from app.ml.job_explanation import explain_job_keywords
 from app.ml.job_preprocessing import clean_text, prepare_job_dataframe
 from app.schemas.job_models import (
+    BatchScanItem,
+    BatchScanResponse,
     DashboardSummary,
     FraudAnalyticsResponse,
     JobScanRequest,
@@ -180,6 +182,88 @@ class JobDataStore:
             created_at=created_at,
         )
 
+    def scan_batch(self, raw_df: pd.DataFrame, filename: str) -> BatchScanResponse:
+        if not self.pipeline_bundle:
+            raise ValueError("ML models are not trained yet.")
+        cols_lower = {c.lower().strip(): c for c in raw_df.columns}
+        if "title" not in cols_lower or "description" not in cols_lower:
+            raise ValueError("CSV must contain at least 'title' and 'description' columns.")
+
+        df = raw_df.rename(columns={v: k for k, v in cols_lower.items()}).head(200)
+        pipeline = self.pipeline_bundle["pipeline"]
+        model_name = str(self.pipeline_bundle.get("best_model_name", "ML Classifier"))
+
+        results: List[BatchScanItem] = []
+        gen_c = susp_c = high_c = 0
+        for idx, (_, row) in enumerate(df.iterrows()):
+            title = str(row.get("title", "") or "Untitled Role")[:200]
+            desc = str(row.get("description", "") or "")
+            if len(title.strip()) < 2 or len(desc.strip()) < 10:
+                continue
+            company = str(row.get("company_name", "") or "")
+            salary = str(row.get("salary_range", "") or "")
+            req = JobScanRequest(
+                title=title,
+                company_name=company,
+                company_profile=str(row.get("company_profile", "") or ""),
+                salary_range=salary,
+                description=desc[:15000],
+                requirements=str(row.get("requirements", "") or ""),
+                benefits=str(row.get("benefits", "") or ""),
+                contact_info=str(row.get("contact_info", "") or ""),
+                has_company_logo=bool(int(row.get("has_company_logo", 0) or 0)),
+                has_questions=bool(int(row.get("has_questions", 0) or 0)),
+                telecommuting=bool(int(row.get("telecommuting", 0) or 0)),
+                has_salary_info=bool(salary.strip()),
+            )
+            raw_combined = " ".join([req.title, req.company_profile, req.description, req.requirements, req.benefits])
+            cleaned = clean_text(raw_combined)
+            input_df = pd.DataFrame(
+                [
+                    {
+                        "combined_text": cleaned,
+                        "telecommuting": int(req.telecommuting),
+                        "has_company_logo": int(req.has_company_logo),
+                        "has_questions": int(req.has_questions),
+                        "has_salary_info": 1 if req.has_salary_info else 0,
+                        "text_length": float(len(cleaned)),
+                    }
+                ]
+            )
+            fraud_prob = round(float(pipeline.predict_proba(input_df)[0][1]) * 100.0, 2)
+            risk_score, risk_category, _, _, _ = analyze_rule_based_risk(req)
+            if fraud_prob >= 65.0 or (fraud_prob >= 45.0 and risk_score >= 55):
+                pred = "High Risk"
+                high_c += 1
+            elif fraud_prob >= 30.0 or risk_score >= 35:
+                pred = "Potentially Suspicious"
+                susp_c += 1
+            else:
+                pred = "Likely Genuine"
+                gen_c += 1
+            results.append(
+                BatchScanItem(
+                    row_index=idx + 1,
+                    title=title,
+                    company_name=company or "Not Specified",
+                    prediction=pred,
+                    fraud_probability=fraud_prob,
+                    risk_score=risk_score,
+                    risk_category=risk_category,
+                )
+            )
+        if not results:
+            raise ValueError("No valid rows with title (>=2 chars) and description (>=10 chars) found.")
+        return BatchScanResponse(
+            filename=filename,
+            total_rows=len(results),
+            likely_genuine_count=gen_c,
+            suspicious_count=susp_c,
+            high_risk_count=high_c,
+            model_used=model_name,
+            results=results,
+        )
+
     def build_dashboard_summary(self) -> DashboardSummary:
         scans = self.history.list_scans(limit=500)
         total_scans = len(scans)
@@ -303,9 +387,9 @@ class JobDataStore:
             day_map[day]["total"] += 1
             if s.prediction != "Likely Genuine":
                 day_map[day]["suspicious"] += 1
-            for kw in s.suspicious_keywords:
-                if kw.impact == "suspicious":
-                    phrase_counts[kw.keyword] += 1
+                for kw in s.suspicious_keywords:
+                    if kw.impact == "suspicious":
+                        phrase_counts[kw.keyword] += 1
 
         trends = [{"date": d, **v} for d, v in list(day_map.items())[-14:]]
         if phrase_counts:

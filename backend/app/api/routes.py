@@ -12,6 +12,7 @@ from fastapi.responses import StreamingResponse
 from app.core.config import DEFAULT_DATASET_CSV, SAMPLE_DATASET_CSV, UPLOADS_DIR
 from app.preprocessing.validator import validate_job_csv
 from app.schemas.job_models import (
+    BatchScanResponse,
     DashboardSummary,
     DatasetInfoResponse,
     DatasetValidationReport,
@@ -114,6 +115,24 @@ def reset_default_dataset() -> HealthResponse:
 def scan_job_endpoint(payload: JobScanRequest) -> JobScanResponse:
     try:
         return store.scan_job(payload, save_to_history=True)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@router.post("/scan/batch", response_model=BatchScanResponse, tags=["Job Scanner"])
+async def scan_batch_endpoint(file: UploadFile = File(...)) -> BatchScanResponse:
+    filename = file.filename or "batch_jobs.csv"
+    if not filename.lower().endswith(".csv"):
+        raise HTTPException(status_code=400, detail="Only .csv files are supported for batch scanning.")
+    content = await file.read()
+    try:
+        df = pd.read_csv(io.BytesIO(content))
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Failed to parse CSV: {exc}") from exc
+    if df.empty:
+        raise HTTPException(status_code=400, detail="Uploaded CSV is empty.")
+    try:
+        return store.scan_batch(df, filename)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 

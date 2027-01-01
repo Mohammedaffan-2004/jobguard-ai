@@ -19,6 +19,7 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
     roc_auc_score,
+    roc_curve,
 )
 from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import MultinomialNB
@@ -139,8 +140,17 @@ def train_and_evaluate_models(
         f1 = round(float(f1_score(y_test, y_pred, pos_label=1, zero_division=0)), 4)
         try:
             auc = round(float(roc_auc_score(y_test, y_prob)), 4)
+            fpr_arr, tpr_arr, _ = roc_curve(y_test, y_prob)
+            step = max(1, len(fpr_arr) // 25)
+            roc_pts = [
+                {"fpr": round(float(fpr_arr[i]), 4), "tpr": round(float(tpr_arr[i]), 4)}
+                for i in range(0, len(fpr_arr), step)
+            ]
+            if roc_pts and (roc_pts[-1]["fpr"] != 1.0 or roc_pts[-1]["tpr"] != 1.0):
+                roc_pts.append({"fpr": 1.0, "tpr": 1.0})
         except Exception:
             auc = 0.5
+            roc_pts = [{"fpr": 0.0, "tpr": 0.0}, {"fpr": 1.0, "tpr": 1.0}]
         cm = confusion_matrix(y_test, y_pred, labels=[0, 1]).tolist()
 
         eval_items.append(
@@ -153,6 +163,7 @@ def train_and_evaluate_models(
                 f1_score=f1,
                 roc_auc=auc,
                 confusion_matrix=cm,
+                roc_curve=roc_pts,
                 is_best=False,
             )
         )

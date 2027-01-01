@@ -26,7 +26,7 @@ import { fetchDashboardSummary, getErrorMessage } from '../services/api'
 import type { DashboardSummary, PageKey } from '../types'
 import { formatNumber } from '../utils/format'
 
-const DIST_COLORS = ['#0d9488', '#d97706', '#e11d48', '#2563eb']
+const DIST_COLORS = ['#4f46e5', '#d97706', '#e11d48', '#2563eb']
 
 export function OverviewPage({
   onNavigate,
@@ -81,7 +81,7 @@ export function OverviewPage({
               {formatNumber(data.dataset_total)} records
             </span>
             {data.best_model && (
-              <span className="ml-2 rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-[11px] font-medium text-teal-700">
+              <span className="ml-2 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[11px] font-medium text-indigo-700">
                 Active Model: {data.best_model}
               </span>
             )}
@@ -89,7 +89,7 @@ export function OverviewPage({
         </div>
         <button
           onClick={() => onNavigate('scanner')}
-          className="rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-500"
+          className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500"
         >
           Scan Job Posting →
         </button>

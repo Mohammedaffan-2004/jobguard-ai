@@ -1,5 +1,6 @@
 import axios from 'axios'
 import type {
+  BatchScanResponse,
   DashboardSummary,
   DatasetInfoResponse,
   DatasetValidationReport,
@@ -57,6 +58,13 @@ export async function resetDefaultDataset(): Promise<HealthResponse> {
 
 export async function scanJob(payload: JobScanRequest): Promise<JobScanResponse> {
   const { data } = await api.post<JobScanResponse>('/scan/job', payload)
+  return data
+}
+
+export async function scanBatchCsv(file: File): Promise<BatchScanResponse> {
+  const formData = new FormData()
+  formData.append('file', file)
+  const { data } = await api.post<BatchScanResponse>('/scan/batch', formData)
   return data
 }
 

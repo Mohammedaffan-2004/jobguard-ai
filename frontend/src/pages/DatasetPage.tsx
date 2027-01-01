@@ -14,10 +14,11 @@ import {
   fetchDatasetInfo,
   getErrorMessage,
   resetDefaultDataset,
+  scanBatchCsv,
   uploadDatasetFile,
   validateDatasetFile,
 } from '../services/api'
-import type { DatasetInfoResponse, DatasetValidationReport } from '../types'
+import type { BatchScanResponse, DatasetInfoResponse, DatasetValidationReport } from '../types'
 import { formatNumber } from '../utils/format'
 
 export function DatasetPage({ onDatasetChanged }: { onDatasetChanged: () => void }) {
@@ -26,6 +27,8 @@ export function DatasetPage({ onDatasetChanged }: { onDatasetChanged: () => void
   const [error, setError] = useState<string | null>(null)
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [report, setReport] = useState<DatasetValidationReport | null>(null)
+  const [batchFile, setBatchFile] = useState<File | null>(null)
+  const [batchResult, setBatchResult] = useState<BatchScanResponse | null>(null)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement | null>(null)
@@ -99,6 +102,19 @@ export function DatasetPage({ onDatasetChanged }: { onDatasetChanged: () => void
     }
   }
 
+  const handleBatchScan = async () => {
+    if (!batchFile) return
+    setBusy(true)
+    setError(null)
+    try {
+      setBatchResult(await scanBatchCsv(batchFile))
+    } catch (err) {
+      setError(getErrorMessage(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
   if (loading) return <LoadingState message="Loading dataset metadata..." />
   if (error && !info) return <ErrorState message={error} onRetry={loadInfo} />
 
@@ -133,7 +149,7 @@ export function DatasetPage({ onDatasetChanged }: { onDatasetChanged: () => void
       </div>
 
       {message && (
-        <div className="rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-800">
+        <div className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-sm text-indigo-800">
           {message}
         </div>
       )}
@@ -153,7 +169,7 @@ export function DatasetPage({ onDatasetChanged }: { onDatasetChanged: () => void
           </div>
           <div className="glass-card rounded-2xl p-4">
             <p className="text-xs text-slate-500">Genuine (0)</p>
-            <p className="font-display mt-1 text-2xl font-bold text-teal-600">
+            <p className="font-display mt-1 text-2xl font-bold text-indigo-600">
               {formatNumber(info.genuine_count)}
             </p>
           </div>
@@ -181,7 +197,7 @@ export function DatasetPage({ onDatasetChanged }: { onDatasetChanged: () => void
       {/* Upload & Validate */}
       <div className="glass-card rounded-2xl p-6 space-y-4">
         <div className="flex items-center gap-2">
-          <Database className="h-5 w-5 text-teal-600" />
+          <Database className="h-5 w-5 text-indigo-600" />
           <h2 className="font-display text-base font-semibold text-slate-900">
             Upload Custom Job Postings CSV
           </h2>
@@ -200,7 +216,7 @@ export function DatasetPage({ onDatasetChanged }: { onDatasetChanged: () => void
               setSelectedFile(e.target.files?.[0] || null)
               setReport(null)
             }}
-            className="text-xs text-slate-600 file:mr-3 file:rounded-xl file:border-0 file:bg-teal-50 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-teal-700 hover:file:bg-teal-100"
+            className="text-xs text-slate-600 file:mr-3 file:rounded-xl file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-indigo-700 hover:file:bg-indigo-100"
           />
           <button
             onClick={handleValidate}
@@ -212,11 +228,88 @@ export function DatasetPage({ onDatasetChanged }: { onDatasetChanged: () => void
           <button
             onClick={handleUpload}
             disabled={!selectedFile || busy}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-500 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500 disabled:opacity-50"
           >
             <Upload className="h-3.5 w-3.5" /> Upload &amp; Retrain
           </button>
         </div>
+
+      {/* Batch CSV Job Scanner */}
+      <div className="glass-card rounded-2xl p-6 space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <h2 className="font-display text-base font-semibold text-slate-900">
+              Batch CSV Job Scanner
+            </h2>
+            <p className="text-xs text-slate-500">
+              Scan up to 200 job postings at once (<code className="rounded bg-slate-100 px-1">title</code>,{' '}
+              <code className="rounded bg-slate-100 px-1">description</code>) without altering the training dataset.
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <input
+            type="file"
+            accept=".csv"
+            onChange={(e) => {
+              setBatchFile(e.target.files?.[0] || null)
+              setBatchResult(null)
+            }}
+            className="text-xs text-slate-600 file:mr-3 file:rounded-xl file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-blue-700 hover:file:bg-blue-100"
+          />
+          <button
+            onClick={handleBatchScan}
+            disabled={!batchFile || busy}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500 disabled:opacity-50"
+          >
+            <Upload className="h-3.5 w-3.5" /> Run Batch Scan
+          </button>
+        </div>
+        {batchResult && (
+          <div className="space-y-3 pt-2">
+            <div className="flex flex-wrap gap-2 text-xs">
+              <span className="rounded-full bg-slate-100 px-3 py-1 font-semibold text-slate-700">
+                Total: {batchResult.total_rows}
+              </span>
+              <span className="rounded-full bg-indigo-50 px-3 py-1 font-semibold text-indigo-700">
+                Likely Genuine: {batchResult.likely_genuine_count}
+              </span>
+              <span className="rounded-full bg-amber-50 px-3 py-1 font-semibold text-amber-700">
+                Suspicious: {batchResult.suspicious_count}
+              </span>
+              <span className="rounded-full bg-rose-50 px-3 py-1 font-semibold text-rose-700">
+                High Risk: {batchResult.high_risk_count}
+              </span>
+            </div>
+            <div className="max-h-64 overflow-auto rounded-xl border border-slate-200">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-slate-50 text-slate-500">
+                  <tr>
+                    <th className="px-3 py-2">#</th>
+                    <th className="px-3 py-2">Job Title</th>
+                    <th className="px-3 py-2">Company</th>
+                    <th className="px-3 py-2">ML Verdict</th>
+                    <th className="px-3 py-2">Fraud %</th>
+                    <th className="px-3 py-2">Rule Risk</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {batchResult.results.map((r) => (
+                    <tr key={r.row_index}>
+                      <td className="px-3 py-2 text-slate-400">{r.row_index}</td>
+                      <td className="px-3 py-2 font-medium text-slate-900">{r.title}</td>
+                      <td className="px-3 py-2 text-slate-600">{r.company_name}</td>
+                      <td className="px-3 py-2 font-semibold">{r.prediction}</td>
+                      <td className="px-3 py-2 tabular-nums">{r.fraud_probability}%</td>
+                      <td className="px-3 py-2 tabular-nums">{r.risk_score}/100</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+      </div>
 
         {report && (
           <div

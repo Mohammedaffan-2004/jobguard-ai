@@ -17,7 +17,7 @@ import { fetchFraudAnalytics, getErrorMessage } from '../services/api'
 import type { FraudAnalyticsResponse } from '../types'
 import { formatNumber } from '../utils/format'
 
-const PIE_COLORS = ['#0d9488', '#e11d48', '#d97706']
+const PIE_COLORS = ['#4f46e5', '#e11d48', '#d97706']
 
 export function FraudAnalyticsPage({ refreshToken }: { refreshToken: number }) {
   const [data, setData] = useState<FraudAnalyticsResponse | null>(null)
@@ -72,6 +72,7 @@ export function FraudAnalyticsPage({ refreshToken }: { refreshToken: number }) {
                   innerRadius={55}
                   outerRadius={88}
                   paddingAngle={3}
+                  isAnimationActive={false}
                 >
                   {data.dataset_distribution.map((_, idx) => (
                     <Cell key={idx} fill={PIE_COLORS[idx % PIE_COLORS.length]} />
@@ -92,11 +93,11 @@ export function FraudAnalyticsPage({ refreshToken }: { refreshToken: number }) {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.company_completeness}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-                <XAxis dataKey="metric" tick={{ fontSize: 11 }} />
+                <XAxis dataKey="metric" interval={0} tick={{ fontSize: 10 }} />
                 <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} />
                 <Tooltip />
                 <Legend />
-                <Bar dataKey="genuine_pct" name="Genuine %" fill="#0d9488" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="genuine_pct" name="Genuine %" fill="#4f46e5" radius={[6, 6, 0, 0]} />
                 <Bar dataKey="fraudulent_pct" name="Fraudulent %" fill="#e11d48" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -140,8 +141,8 @@ export function FraudAnalyticsPage({ refreshToken }: { refreshToken: number }) {
                 <YAxis tick={{ fontSize: 11 }} />
                 <Tooltip />
                 <Legend />
-                <Bar dataKey="avg_length" name="Average Length" fill="#0284c7" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="median_length" name="Median Length" fill="#0d9488" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="avg_length" name="Average Length" fill="#2563eb" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="median_length" name="Median Length" fill="#4f46e5" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

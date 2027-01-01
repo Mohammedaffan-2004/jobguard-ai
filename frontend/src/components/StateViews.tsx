@@ -1,10 +1,26 @@
-import { AlertCircle, Database, Loader2 } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { AlertCircle, Database, Loader2, Server } from 'lucide-react'
 
 export function LoadingState({ message = 'Loading analytics...' }: { message?: string }) {
+  const [elapsed, setElapsed] = useState(0)
+
+  useEffect(() => {
+    const id = setInterval(() => setElapsed((t) => t + 1), 1000)
+    return () => clearInterval(id)
+  }, [])
+
   return (
     <div className="flex flex-col items-center justify-center py-20 text-slate-500">
       <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
-      <p className="mt-3 text-sm font-medium">{message}</p>
+      <p className="mt-3 text-sm font-semibold text-slate-700">{message}</p>
+      {elapsed >= 4 && (
+        <div className="mt-3 flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 text-xs text-indigo-700">
+          <Server className="h-3.5 w-3.5 animate-pulse" />
+          <span>
+            Waking up Render AI backend ({elapsed}s) — first cold start can take 30–50s...
+          </span>
+        </div>
+      )}
     </div>
   )
 }
